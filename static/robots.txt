@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /quiz
+Disallow: /reponse
+Disallow: /resultats
+Sitemap: https://www.diabeclic.com/sitemap.xml

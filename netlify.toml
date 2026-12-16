@@ -1,0 +1,7 @@
+[build]
+	command = "npm run build"
+
+[build.environment]
+	NODE_VERSION = "24"
+	# SvelteKit 3 + adapter-netlify 7: the publish directory ("build") is declared
+	# in vite.config.ts through the adapter options, not here.

@@ -1,0 +1,13 @@
+User-agent: *
+Disallow:	/quiz/
+Disallow: 	/erreur.php
+Disallow:	/vueQuestionnaire.php
+Disallow:	/vueResultats.php
+Disallow:	/vuePre_Quiz.php
+Disallow:	/vueMentions.php
+Disallow:	/controleur/
+Disallow:	/daemonite/
+Disallow:	/fonts/
+Disallow:	/modele/
+	
+Sitemap: https://www.diabeclic.com/sitemap.xml

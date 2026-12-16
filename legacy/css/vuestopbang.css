@@ -1,0 +1,160 @@
+/*! CSS Used from: https://www.diabeclic.com/css/paperkit.min.css */
+hr {
+    border-color: #f1eae0;
+}
+
+a:active,
+a:focus,
+button::-moz-focus-inner {
+    outline: 0;
+}
+
+.form-control,
+.input-group-addon,
+.navbar {
+    transition: all .3s linear;
+}
+
+[data-toggle=collapse] i {
+    transition: all 150ms linear;
+}
+
+.bg-primary {
+    background-color: #6dd3d6 !important;
+}
+
+.btn {
+    background-color: #66615b;
+    border-color: #66615b;
+}
+
+.btn:active,
+.btn:focus,
+.btn:hover {
+    background-color: #403d39;
+    border-color: #403d39;
+}
+
+.btn:active {
+    box-shadow: none;
+    outline: 0 !important;
+}
+
+.btn-group .btn+.btn {
+    margin-left: -2px;
+}
+
+.btn-primary {
+    background-color: #51cbce;
+    border-color: #51cbce;
+}
+
+.btn-primary:active,
+.btn-primary:focus,
+.btn-primary:hover {
+    background-color: #34b5b8;
+    color: #fff;
+    border-color: #34b5b8;
+}
+
+.btn-lg {
+    font-size: 14px;
+    padding: 11px 30px;
+}
+
+.form-control {
+    font-size: 14px;
+    padding: 7px 12px;
+}
+
+.input-group-addon {
+    background-color: #fff;
+    border-radius: 4px;
+}
+
+.form-control:focus+.input-group-addon,
+.form-control:focus~.input-group-addon {
+    background-color: #fff;
+}
+
+.input-group-btn .btn {
+    border-width: 1px;
+    padding: 9px 18px;
+}
+
+.input-group-btn:last-child>.btn {
+    margin-left: 0;
+}
+
+
+.navbar .nav-link i {
+    font-size: 16px;
+    position: relative;
+    top: 4px;
+    right: 3px;
+}
+
+.navbar .nav-link [class^=fa] {
+    top: 2px;
+}
+
+.navbar .navbar-nav .nav-item .nav-link {
+    line-height: 1.6;
+    margin: 15px 0;
+    padding: 10px 15px;
+    opacity: .8;
+    font-size: 12px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: #66615b;
+}
+
+.navbar.fixed-top .nav-link i {
+    top: 4px;
+}
+
+[class*=bg] .navbar-nav .nav-item .nav-link:not(.btn) {
+    color: #fff;
+    border-color: #fff;
+}
+
+[class*=bg] .navbar-nav .nav-item .nav-link:focus,
+[class*=bg] .navbar-nav .nav-item .nav-link:hover {
+    background-color: transparent;
+    color: #fff;
+    opacity: 1;
+}
+
+
+@media (max-width:767px) {
+    body {
+        position: relative;
+        font-size: 12px;
+    }
+
+    .navbar-nav {
+        margin: 1px -15px;
+    }
+
+    [class*=navbar-] .navbar-nav>li>a,
+    [class*=navbar-] .navbar-nav>li>a:focus,
+    [class*=navbar-] .navbar-nav>li>a:hover {
+        color: #fff;
+    }
+
+    [class*=navbar-] .navbar-nav>li>a:focus,
+    [class*=navbar-] .navbar-nav>li>a:hover,
+    [class*=navbar-] .navbar-nav>li>a:not(.btn) {
+        opacity: .7;
+        background: 0 0;
+    }
+}
+
+@media screen and (max-width:991px) {
+}
+
+@media screen and (max-width:1025px) {
+    .input-group .input-group-addon {
+        padding-right: 10px;
+    }
+}

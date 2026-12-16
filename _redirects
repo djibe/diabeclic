@@ -1,0 +1,28 @@
+# Legacy PHP routes → SvelteKit routes (permanent redirects kept for SEO)
+/vueAccueil.php               /                         301
+/accueil                      /                         301
+/index.php                    /                         301
+/suivi                        /suivi-du-diabete         301
+/ipaq                         /activite-physique-ipaq   301
+/vueFindrisc.php              /findrisc                 301
+/vueIPAQ.php                  /activite-physique-ipaq   301
+/vueSTOPBANG.php              /questionnaire-stop-bang  301
+/vueHypoglycemie.php          /hypoglycemie             301
+/vueSuivi.php                 /suivi-du-diabete         301
+/vueSuivi2.php                /suivi-du-diabete         301
+/vuePrevention.php            /prevention               301
+/vueMentions.php              /mentionslegales          301
+/vueURSSAF.php                /virement-urssaf          301
+/vueDysfonctionErectile.php   /dysfonction-erectile     301
+/vueEpreuveEffort.php         /epreuve-effort           301
+
+# Legacy features intentionally dropped: satisfaction questionnaires (no persistence by design)
+/questionnaire                /                         301
+/questionnaire-fin            /                         301
+/vueQuestionnaire.php         /                         301
+/vueQuestionnaire_post.php    /                         301
+
+# "Vie quotidienne / Travail" theme has no questions yet: hidden from navigation
+/education/vie                /#liste                   301
+/quiz/vie                     /#quiz                    301
+/quiz-profil/vie              /#quiz                    301

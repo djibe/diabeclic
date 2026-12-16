@@ -1,0 +1,42 @@
+// Bootstrap 5 compiled from source with the PaperKit 2 palette used by DiabeClic.
+// Compiling from Sass (instead of overriding CSS variables) is required so that
+// generated components (buttons, badges, alerts, focus rings…) use the palette.
+$primary: #51cbce;
+$secondary: #66615b;
+$success: #6bd098;
+$info: #51bcda;
+$warning: #fbc658;
+$danger: #f5593d;
+$light: #f5f5f5;
+$dark: #252a34;
+
+$body-color: #2f2e2c;
+$body-bg: #ffffff;
+
+$font-family-sans-serif: 'Roboto', Arial, sans-serif;
+$headings-font-family: 'Roboto', Arial, sans-serif;
+$headings-font-weight: 500;
+
+$link-color: #218a8e;
+$link-hover-color: #176d70;
+
+$btn-border-radius: 30px;
+$btn-border-radius-sm: 22px;
+$btn-border-radius-lg: 35px;
+$btn-padding-y: 0.55rem;
+$btn-padding-x: 1.2rem;
+$btn-font-weight: 600;
+
+$card-border-width: 0;
+$card-border-radius: 0.5rem;
+
+$input-border-radius: 0.5rem;
+$input-padding-y: 0.55rem;
+$input-padding-x: 0.9rem;
+
+$border-radius: 0.5rem;
+$border-radius-lg: 0.6rem;
+
+$enable-negative-margins: true;
+
+@use 'bootstrap/scss/bootstrap';

@@ -1,0 +1,37 @@
+DiabeClic — quiz et outils d'éducation thérapeutique sur le diabète de type 2
+Copyright (c) 2015-2026 Jean-Baptiste Fron et les diabétologues du CH de Béthune
+
+Licence : Creative Commons Attribution - Pas d'Utilisation Commerciale 4.0 International
+SPDX-License-Identifier: CC-BY-NC-4.0
+Texte intégral de la licence : https://creativecommons.org/licenses/by-nc/4.0/legalcode.fr
+Résumé accessible : https://creativecommons.org/licenses/by-nc/4.0/deed.fr
+
+Cette licence couvre l'ensemble du dépôt : contenus éditoriaux (questions, corrections,
+textes des pages, données `src/lib/data/questions.json`), code source et ressources
+graphiques créées pour le projet, dans la mesure où ils sont protégés par le droit
+d'auteur.
+
+Vous êtes autorisé à :
+  - PARTAGER : copier et redistribuer le matériel sur tout support ou format ;
+  - ADAPTER : remixer, transformer et créer à partir du matériel.
+
+Selon les conditions suivantes :
+  - ATTRIBUTION : vous devez créditer l'œuvre, intégrer un lien vers la licence et
+    indiquer si des modifications ont été effectuées. Vous devez indiquer ces
+    informations par tous les moyens raisonnables, sans toutefois suggérer que
+    l'offrant vous soutient ou soutient la façon dont vous avez utilisé son œuvre ;
+  - PAS D'UTILISATION COMMERCIALE : vous n'êtes pas autorisé à faire un usage
+    commercial de tout ou partie de ce matériel.
+
+Aucune restriction additionnelle : vous ne pouvez pas appliquer des conditions légales
+ou des mesures techniques qui restreindraient légalement autrui à utiliser l'œuvre dans
+les conditions décrites par la licence.
+
+Avertissement médical : les informations et calculateurs proposés par DiabeClic sont
+fournis à titre d'information et ne remplacent en aucun cas une consultation médicale.
+
+Composants tiers conservant leur propre licence :
+  - Bootstrap 5 (MIT) — https://github.com/twbs/bootstrap/blob/main/LICENSE
+  - PaperKit 2 (MIT, Copyright 2017 Creative Tim) — styles adaptés dans src/lib/styles/paperkit.scss
+  - Roboto et Montserrat (SIL Open Font License 1.1), distribuées via @fontsource
+  - Icônes SVG de src/lib/icons.ts inspirées de Feather / Lucide (MIT / ISC)

@@ -1,0 +1,78 @@
+<files .htaccess>
+order allow,deny
+deny from all
+</files>
+#RewriteEngine on
+Options +FollowSymlinks
+RewriteCond %{SERVER_PORT} 80
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP_HOST} ^(www\.)?diabeclic\.com [OR,NC]
+RewriteCond %{HTTP_HOST} ^(www\.)?diabeclic\.fr [OR,NC]
+RewriteCond %{HTTP_HOST} ^(www\.)?diabeclic\.org [OR,NC]
+RewriteRule ^(.*)$ https://www.diabeclic.com/$1 [R,L] 
+
+RewriteRule quiz/([a-zA-Z0-9]+)$	vueQuiz.php?theme=$1	[L]
+RewriteRule quiz$	vueQuiz.php		[L]
+RewriteRule quiz-profil/([a-zA-Z0-9]+)$	vuePre_Quiz.php?theme=$1	[L]
+RewriteRule quiz-profil$	vuePre_Quiz.php		[L]
+RewriteRule reponse$		vueReponse.php	[L]
+RewriteRule resultats$		vueResultats.php	[L]
+RewriteRule questionnaire$	vueQuestionnaire.php	[L]
+RewriteRule questionnaire-fin$	vueQuestionnaire_post.php	[L]
+RewriteRule education/([a-zA-Z0-9]+)$	vueListe.php?theme=$1	[L]
+RewriteRule findrisc$	vueFindrisc.php	[L]
+RewriteRule activite-physique-ipaq$	vueIPAQ.php	[L]
+RewriteRule questionnaire-stop-bang$	vueSTOPBANG.php	[L]
+RewriteRule hypoglycemie$	vueHypoglycemie.php	[L]
+RewriteRule suivi-du-diabete$	vueSuivi.php	[L]
+RewriteRule prevention$	vuePrevention.php	[L]
+RewriteRule mentionslegales$	vueMentions.php	[L]
+RewriteRule virement-urssaf$	vueURSSAF.php	[L]
+
+#RedirectPermanent /vueFindrisc.php https://www.diabeclic.com/findrisc
+RedirectPermanent /vueAccueil.php https://www.diabeclic.com/
+RedirectPermanent /accueil https://www.diabeclic.com/
+RedirectPermanent /suivi https://www.diabeclic.com/suivi-du-diabete
+RedirectPermanent /ipaq https://www.diabeclic.com/activite-physique-ipaq
+
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType image/jpg "access 1 month"
+ExpiresByType image/jpeg "access 1 month"
+ExpiresByType image/png "access 1 month"
+ExpiresByType text/css "access 1 week"
+ExpiresByType application/pdf "access 1 month"
+ExpiresByType application/javascript "access 1 month"
+ExpiresByType application/x-javascript "access 1 month"
+ExpiresByType image/x-icon "access 1 month"
+ExpiresDefault "access 1 month"
+</IfModule>
+<IfModule mod_brotli.c>
+AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/xml text/css text/javascript application/javascript
+</IfModule>
+<ifModule mod_gzip.c>
+mod_gzip_on Yes
+mod_gzip_dechunk Yes
+mod_gzip_item_include file .(html?|txt|css|js|php|pl)$
+mod_gzip_item_include handler ^cgi-script$
+mod_gzip_item_include mime ^text/.*
+mod_gzip_item_include mime ^application/x-javascript.*
+mod_gzip_item_exclude mime ^image/.*
+mod_gzip_item_exclude rspheader ^Content-Encoding:.*gzip.*
+</ifModule>
+<IfModule mod_deflate.c>
+SetOutputFilter DEFLATE
+AddOutputFilterByType DEFLATE application/javascript font/opentype font/otf font/ttf image/svg+xml image/x-icon text/css text/html text/javascript text/plain text/xml
+</IfModule>
+ErrorDocument 400 /erreur.php?erreur=400
+ErrorDocument 401 /erreur.php?erreur=401
+ErrorDocument 402 /erreur.php?erreur=402
+ErrorDocument 403 /erreur.php?erreur=403
+ErrorDocument 404 /erreur.php?erreur=404
+ErrorDocument 405 /erreur.php?erreur=405
+ErrorDocument 500 /erreur.php?erreur=500
+ErrorDocument 501 /erreur.php?erreur=501
+ErrorDocument 502 /erreur.php?erreur=502
+ErrorDocument 503 /erreur.php?erreur=503
+ErrorDocument 504 /erreur.php?erreur=504
+ErrorDocument 505 /erreur.php?erreur=505
