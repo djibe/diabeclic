@@ -99,11 +99,12 @@ src/
     data/                questions.json + schéma Zod
     quiz/                logique pure + session cookie signée (.server.ts)
     calculators/         findrisc, stopbang, ipaq, iief5, prevention, suivi, imc
-    components/          Nav, Footer, Seo, Icon, ContactForm
+    components/          Nav, Footer, Seo, Breadcrumb, Icon, ContactForm
+    seo/                 jsonld.ts (JSON-LD), sitemap.ts (sitemap)
     styles/              bootstrap.scss (palette PaperKit), paperkit.scss, app.scss
     text.ts              helpers texte côté client
   routes/                pages SvelteKit (voir tableau ci-dessous)
-static/                  images, favicons, manifest, robots.txt, __forms.html
+static/                  images, favicons, manifest, __forms.html
 tests/e2e/               tests Playwright
 _redirects, _headers     configuration Netlify
 ```
@@ -118,7 +119,7 @@ _redirects, _headers     configuration Netlify
 | `/quiz/[theme]`            | `vueQuiz.php`                                                                    |
 | `/reponse`                 | `vueReponse.php`                                                                 |
 | `/resultats`               | `vueResultats.php`                                                               |
-| `/education/[theme]`       | `vueListe.php` (prérendues, JSON-LD FAQPage)                                     |
+| `/education/[theme]`       | `vueListe.php` (prérendues, JSON-LD FAQPage + MedicalWebPage)                    |
 | `/findrisc`                | `vueFindrisc.php`                                                                |
 | `/activite-physique-ipaq`  | `vueIPAQ.php`                                                                    |
 | `/questionnaire-stop-bang` | `vueSTOPBANG.php`                                                                |
@@ -129,7 +130,8 @@ _redirects, _headers     configuration Netlify
 | `/epreuve-effort`          | `vueEpreuveEffort.php`                                                           |
 | `/mentionslegales`         | `vueMentions.php` (hébergement Netlify, confidentialité, licence)                |
 | `/virement-urssaf`         | `vueURSSAF.php`                                                                  |
-| `/sitemap.xml`             | `sitemap.xml` généré dynamiquement                                               |
+| `/sitemap.xml`             | `sitemap.xml` généré dynamiquement (prérendu, avec `lastmod`)                    |
+| `/robots.txt`              | généré depuis `PUBLIC_SITE_URL` (prérendu)                                       |
 
 Les questionnaires de satisfaction (`/questionnaire`, `/questionnaire-fin`) et l'ajout de question sans
 authentification (`nouvellequestion_post.php`) sont supprimés ; les anciennes URL sont redirigées.

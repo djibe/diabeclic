@@ -87,6 +87,10 @@ test('sitemap and robots are served', async ({ request }) => {
 	const xml = await sitemap.text();
 	expect(xml).toContain('/education/alimentation');
 	expect(xml).not.toContain('/education/vie');
+	expect(xml).toContain('<lastmod>');
 	const robots = await request.get('/robots.txt');
-	expect(await robots.text()).toContain('Disallow: /quiz');
+	const txt = await robots.text();
+	expect(txt).toContain('Sitemap: https://www.diabeclic.com/sitemap.xml');
+	// Quiz pages carry a noindex meta instead of being disallowed: crawlers must be able to read it.
+	expect(txt).not.toContain('Disallow: /quiz');
 });

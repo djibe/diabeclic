@@ -635,6 +635,39 @@ h4 {
 	background-image: var(--grad-primary);
 }
 
+/* Breadcrumb trail rendered inside `.bandeau` headers: inherits the header text color so it works
+   on both light (`bg-orange`) and dark (`bg-primary`, `bg-theme`) bandeaus. */
+.breadcrumb-trail .breadcrumb {
+	--bs-breadcrumb-divider-color: currentColor;
+	--bs-breadcrumb-item-active-color: inherit;
+	font-size: 0.875rem;
+}
+
+.breadcrumb-trail .breadcrumb-item,
+.breadcrumb-trail .breadcrumb-item a {
+	color: inherit;
+}
+
+.breadcrumb-trail .breadcrumb-item a {
+	opacity: 0.85;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.breadcrumb-trail .breadcrumb-item a:hover,
+.breadcrumb-trail .breadcrumb-item a:focus-visible {
+	opacity: 1;
+}
+
+.breadcrumb-trail .breadcrumb-item.active {
+	opacity: 0.75;
+}
+
+.breadcrumb-trail .breadcrumb-item + .breadcrumb-item::before {
+	color: inherit;
+	opacity: 0.55;
+}
+
 /* Translucent, frosted navbar once it leaves the transparent hero state */
 .navbar.bg-primary {
 	background-color: rgba(66, 191, 194, 0.96) !important;

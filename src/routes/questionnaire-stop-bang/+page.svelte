@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Seo from '#lib/components/Seo.svelte';
+	import Breadcrumb from '#lib/components/Breadcrumb.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import {
 		STOPBANG_RESULTS,
@@ -88,14 +89,6 @@
 		}
 	]);
 
-	const jsonLd = {
-		'@context': 'https://schema.org',
-		'@type': 'WebPage',
-		name: 'Connaître mon risque de faire des apnées du sommeil avec STOP BANG',
-		inLanguage: 'fr',
-		isPartOf: { '@type': 'WebSite', name: 'DiabeClic' }
-	};
-
 	function calculate(event: SubmitEvent) {
 		event.preventDefault();
 		if (!sexe) return;
@@ -123,9 +116,9 @@
 	description="Le questionnaire STOP-BANG permet de savoir si vous êtes à risque d'avoir des apnées pendant votre sommeil."
 	path="/questionnaire-stop-bang"
 	image="/img/og-stopbang.png"
+	imageAlt="Questionnaire STOP-BANG : évaluer le risque d'apnées du sommeil"
 	imageWidth="1200"
 	imageHeight="600"
-	{jsonLd}
 />
 
 <section class="bg-light pb-5" id="stopbang">
@@ -133,6 +126,7 @@
 		<div class="container">
 			<div class="row justify-content-center">
 				<div class="col-lg-10 col-xl-8 text-white">
+					<Breadcrumb items={[{ name: 'STOP-BANG' }]} />
 					<h1>Connaître mon risque de faire des apnées du sommeil avec STOP BANG</h1>
 					<h2 class="h4 fw-normal">
 						Le <strong>questionnaire STOP-BANG</strong> permet de savoir si vous êtes à risque

@@ -1,26 +1,40 @@
 <script lang="ts">
 	import Seo from '#lib/components/Seo.svelte';
+	import Breadcrumb from '#lib/components/Breadcrumb.svelte';
 	import Icon from '#lib/components/Icon.svelte';
-	import { themeStyle } from '#lib/content/themes.ts';
-	import { htmlToText } from '#lib/text.ts';
+	import { educationThemes, themeStyle } from '#lib/content/themes.ts';
+	import { site } from '#lib/config/site.ts';
+	import { faqJsonLd, medicalWebPageJsonLd } from '#lib/seo/jsonld.ts';
 	import { formatDate } from '#lib/format.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 	const theme = $derived(data.theme);
 
-	const jsonLd = $derived({
-		'@context': 'https://schema.org',
-		'@type': 'FAQPage',
-		mainEntity: data.items.map((q) => ({
-			'@type': 'Question',
-			name: q.statement,
-			acceptedAnswer: {
-				'@type': 'Answer',
-				text: htmlToText(q.explanation)
-			}
-		}))
-	});
+	const description = $derived(
+		`${theme.title} au cours du diabète. Les informations fiables et les recommandations médicales pour les patients avec un diabète type 2`
+	);
+
+	const lastReviewed = $derived(
+		data.items.reduce(
+			(latest, item) => (item.updatedAt > latest ? item.updatedAt : latest),
+			data.items[0]?.updatedAt ?? ''
+		)
+	);
+
+	const otherThemes = $derived(educationThemes.filter((item) => item.id !== theme.id));
+
+	// FAQPage (duplicates dropped by `faqJsonLd`) + MedicalWebPage for health-content signals.
+	const jsonLd = $derived([
+		faqJsonLd(data.items),
+		medicalWebPageJsonLd({
+			url: `${site.url}/education/${theme.id}`,
+			name: `Connaissances validées sur ${theme.title}`,
+			description,
+			lastReviewed,
+			siteUrl: site.url
+		})
+	]);
 
 	function profileSentence(profile: string | null): string | null {
 		if (!profile) return null;
@@ -33,14 +47,17 @@
 
 <Seo
 	title="Connaissances validées sur {theme.title} — DiabeClic"
-	description="{theme.title} au cours du diabète. Les informations fiables et les recommandations médicales pour les patients avec un diabète type 2"
+	{description}
 	path="/education/{theme.id}"
+	type="article"
+	modifiedTime={lastReviewed}
 	{jsonLd}
 />
 
 <section class="bg-light pb-5" style={themeStyle(theme.color)}>
 	<header class="row bandeau bg-theme mx-0">
 		<div class="col-xl-8 mx-auto text-center">
+			<Breadcrumb items={[{ name: theme.listTitle }]} />
 			<span class="icon-circle bg-white text-theme mb-3">
 				<Icon name={theme.icon} size={34} />
 			</span>
@@ -107,6 +124,17 @@
 					<a href="/#liste" class="btn btn-secondary btn-lg">Voir d'autres thèmes</a>
 					<a href={theme.quizHref} class="btn btn-theme btn-lg">Tester mes connaissances</a>
 				</div>
+
+				<nav class="text-center mb-4" aria-labelledby="autres-themes">
+					<h2 class="h5" id="autres-themes">Explorer les autres thèmes</h2>
+					<ul class="list-inline mb-0">
+						{#each otherThemes as other (other.id)}
+							<li class="list-inline-item">
+								<a class="text-theme" href="/education/{other.id}">{other.educationTitle}</a>
+							</li>
+						{/each}
+					</ul>
+				</nav>
 			</div>
 		</div>
 	</div>

@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import Icon from '#lib/components/Icon.svelte';
+	import Breadcrumb from '#lib/components/Breadcrumb.svelte';
 
 	let dateText = $state('');
 
@@ -22,6 +23,7 @@
 		<div class="container">
 			<div class="row justify-content-center">
 				<div class="col-lg-10 col-xl-8 text-white">
+					<Breadcrumb items={[{ name: 'Hypoglycémies' }]} />
 					<h1>Parler des hypoglycémies avec mon médecin</h1>
 					<h2 class="h4 fw-normal">
 						Les hypoglycémies sont à l'origine d'une dégradation de la <strong>

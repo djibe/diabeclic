@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Seo from '#lib/components/Seo.svelte';
+	import Breadcrumb from '#lib/components/Breadcrumb.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import { computeIpaq, type IpaqResult } from '#lib/calculators/ipaq.ts';
 
@@ -14,23 +15,6 @@
 	let sittingHours = $state(0);
 	let sittingMinutes = $state(0);
 	let result = $state<IpaqResult | null>(null);
-
-	const jsonLd = {
-		'@context': 'https://schema.org',
-		'@type': 'BreadcrumbList',
-		itemListElement: [
-			{
-				'@type': 'ListItem',
-				position: 1,
-				item: { '@type': 'WebSite', name: 'Les outils du diabète' }
-			},
-			{
-				'@type': 'ListItem',
-				position: 2,
-				item: { '@type': 'WebPage', name: "Évaluer mon niveau d'activité physique avec l'IPAQ" }
-			}
-		]
-	};
 
 	function calculate(event: SubmitEvent) {
 		event.preventDefault();
@@ -58,7 +42,6 @@
 	title="Calculer mon niveau d'activité physique avec le score IPAQ — DiabeClic"
 	description="Le questionnaire international IPAQ sur l'activité physique permet de connaître son niveau réel d'activité physique avec quelques questions."
 	path="/activite-physique-ipaq"
-	{jsonLd}
 />
 
 <div class="bg-light pb-5" id="ipaq">
@@ -66,6 +49,7 @@
 		<div class="container">
 			<div class="row justify-content-center">
 				<div class="col-lg-10 col-xl-8">
+					<Breadcrumb items={[{ name: 'Activité physique (IPAQ)' }]} />
 					<h1>Évaluer mon niveau d'activité physique avec l'IPAQ</h1>
 					<h2 class="h4 fw-normal">
 						<strong>Questionnaire d'activité IPAQ,</strong> pour faire le point sur mon activité physique

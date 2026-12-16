@@ -3,6 +3,7 @@
 	import Icon from '#lib/components/Icon.svelte';
 	import ContactForm from '#lib/components/ContactForm.svelte';
 	import { site } from '#lib/config/site.ts';
+	import { siteGraphJsonLd } from '#lib/seo/jsonld.ts';
 	import {
 		availableThemes,
 		educationThemes,
@@ -30,17 +31,15 @@
 		}
 	];
 
-	const jsonLd = {
-		'@context': 'http://schema.org',
-		'@type': 'Organization',
-		name: 'DiabeClic, les quiz diabète',
+	const jsonLd = siteGraphJsonLd({
+		url: site.url,
+		name: site.name,
+		alternateName: 'DC',
 		description:
 			'Tout ce qu’il faut savoir sur le diabète. Informations sûres et sans conflits d’intérêt.',
-		url: site.url,
-		logo: `${site.url}/img/android-chrome-512x512.png`,
-		alternateName: 'DC',
+		logoUrl: `${site.url}${site.logo}`,
 		sameAs: [site.facebook]
-	};
+	});
 
 	function scrollToTop() {
 		window.scrollTo({ top: 0, behavior: 'smooth' });

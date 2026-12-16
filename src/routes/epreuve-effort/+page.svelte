@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Seo from '#lib/components/Seo.svelte';
 	import Icon from '#lib/components/Icon.svelte';
+	import Breadcrumb from '#lib/components/Breadcrumb.svelte';
 
 	const profiles = [
 		{
@@ -87,7 +88,7 @@
 
 <Seo
 	title="Indications à l'épreuve d'effort en 2019 (recommandations SFC 2018) — DiabeClic"
-	description="Profils de patients nécessitant la réalisation d'une épreuve d'effort pour la recherche de cardiopathie ischémique sous-jacente, d'après les recommandations 2018 de la Société Française de Cardiologie."
+	description="Profils de patients nécessitant une épreuve d'effort pour rechercher une cardiopathie ischémique, selon les recommandations 2018 de la SFC."
 	path="/epreuve-effort"
 />
 
@@ -96,6 +97,7 @@
 		<div class="container">
 			<div class="row justify-content-center">
 				<div class="col-lg-10 col-xl-8 text-white">
+					<Breadcrumb items={[{ name: "Épreuve d'effort" }]} />
 					<h1>Indications à l'épreuve d'effort en 2019</h1>
 					<h2 class="h4 fw-normal">
 						Présentation des <strong>recommandations 2018</strong> de cardiologie de la

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Seo from '#lib/components/Seo.svelte';
+	import Breadcrumb from '#lib/components/Breadcrumb.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import {
 		FINDRISC_LIFESTYLE_TIPS,
@@ -43,23 +44,6 @@
 					: 'result-risk-eleve'
 	);
 
-	const jsonLd = {
-		'@context': 'https://schema.org',
-		'@type': 'BreadcrumbList',
-		itemListElement: [
-			{
-				'@type': 'ListItem',
-				position: 1,
-				item: { '@type': 'WebSite', name: 'Les outils du diabète' }
-			},
-			{
-				'@type': 'ListItem',
-				position: 2,
-				item: { '@type': 'WebPage', name: 'Calculer mon risque de diabète à 10 ans avec Findrisc' }
-			}
-		]
-	};
-
 	function calculate(event: SubmitEvent) {
 		event.preventDefault();
 		if (
@@ -96,7 +80,6 @@
 	title="Calculer son risque de diabète avec le score FINDRISC — DiabeClic"
 	description="Le score FINDRISC est recommandé pour dépister les personnes à risque de diabète de type 2 (Finnish Diabetes Risk Score ou Findrisk)."
 	path="/findrisc"
-	{jsonLd}
 />
 
 <article class="bg-light pb-5" id="findrisc">
@@ -104,6 +87,7 @@
 		<div class="container">
 			<div class="row justify-content-center">
 				<div class="col-lg-10 col-xl-8 text-white">
+					<Breadcrumb items={[{ name: 'Findrisc' }]} />
 					<h1>Calculer mon risque de diabète à 10 ans avec Findrisc</h1>
 					<h2 class="h4 fw-normal">
 						Le score <strong>Findrisc</strong> (ou Findrisk), vous permet de calculer votre

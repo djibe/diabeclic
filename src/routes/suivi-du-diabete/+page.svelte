@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Seo from '#lib/components/Seo.svelte';
 	import Icon from '#lib/components/Icon.svelte';
+	import Breadcrumb from '#lib/components/Breadcrumb.svelte';
 	import {
 		computeSuivi,
 		type SuiviAge75,
@@ -84,7 +85,7 @@
 
 <Seo
 	title="Suivi du diabète et plan de soins du patient diabétique — DiabeClic"
-	description="Connaître le suivi médical optimal du diabète : cholestérol, hypertension, hémoglobine glyquée, vaccins. Le suivi est calculé d'après les dernières recommandations."
+	description="Suivi médical optimal du diabète : cholestérol, hypertension, hémoglobine glyquée, vaccins, selon les dernières recommandations."
 	path="/suivi-du-diabete"
 />
 
@@ -93,6 +94,7 @@
 		<div class="container">
 			<div class="row justify-content-center">
 				<div class="col-lg-10 col-xl-9 text-white">
+					<Breadcrumb items={[{ name: 'Suivi du diabète' }]} />
 					<h1 class="fw-normal">Le suivi du diabète et du patient diabétique</h1>
 					<h2 class="h4 fw-normal">
 						Le suivi optimal du <strong>diabète</strong> de votre patient d'après les dernières recommandations

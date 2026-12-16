@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Seo from '#lib/components/Seo.svelte';
 	import Icon from '#lib/components/Icon.svelte';
+	import Breadcrumb from '#lib/components/Breadcrumb.svelte';
 	import {
 		computePrevention,
 		type PreventionResult,
@@ -93,6 +94,7 @@
 		<div class="container">
 			<div class="row justify-content-center">
 				<div class="col-lg-10 col-xl-8 text-white">
+					<Breadcrumb items={[{ name: 'Prévention cardiovasculaire' }]} />
 					<h1 class="text-uppercase">Prévention cardiovasculaire</h1>
 					<h2 class="h4 fw-normal">
 						Calculer la prévention cardiovasculaire optimale de la <strong>

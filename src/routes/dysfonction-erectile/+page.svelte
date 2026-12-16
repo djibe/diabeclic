@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Seo from '#lib/components/Seo.svelte';
 	import Icon from '#lib/components/Icon.svelte';
+	import Breadcrumb from '#lib/components/Breadcrumb.svelte';
 	import { IIEF5_QUESTIONS, computeIief5, type Iief5Result } from '#lib/calculators/iief5.ts';
 
 	// answers[questionIndex] = chosen point value
@@ -55,6 +56,7 @@
 		<div class="container">
 			<div class="row justify-content-center">
 				<div class="col-lg-10 col-xl-8 text-white">
+					<Breadcrumb items={[{ name: 'Dysfonction érectile (IIEF-5)' }]} />
 					<h1>Dépister l'impuissance et la dysfonction érectile</h1>
 					<h2 class="h4 fw-normal">Le <strong>questionnaire IIEF-5</strong></h2>
 					<h3 class="lead">

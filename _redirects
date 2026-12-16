@@ -16,6 +16,18 @@
 /vueDysfonctionErectile.php   /dysfonction-erectile     301
 /vueEpreuveEffort.php         /epreuve-effort           301
 
+# Legacy quiz flow and content pages that no longer have an equivalent route.
+# They are 301s (not 404s) so the old inbound links keep their value.
+/vueListe.php                 /#liste                   301
+/vueQuiz.php                  /#quiz                    301
+/vuePre_Quiz.php              /#quiz                    301
+/vueReponse.php               /#quiz                    301
+/vueResultats.php             /#quiz                    301
+/vueResultatsSuivi.php        /suivi-du-diabete         301
+/vueCancers.php               /                         301
+/vuePoster_question.php       /#contact                 301
+/nouvellequestion_post.php    /                         301
+
 # Legacy features intentionally dropped: satisfaction questionnaires (no persistence by design)
 /questionnaire                /                         301
 /questionnaire-fin            /                         301
