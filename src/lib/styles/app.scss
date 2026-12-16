@@ -106,6 +106,17 @@ $theme-colors-custom: (
 	--diabeclic-marron: #5b5b5b;
 	--diabeclic-marron-fonce: #423f3c;
 	--diabeclic-sombre: #252a34;
+
+	/* Fresh-look tokens: subtle gradients and soft, tinted shadows */
+	--grad-primary: linear-gradient(135deg, #7ee0e2 0%, #51cbce 55%, #3bb9bd 100%);
+	--grad-dark: linear-gradient(150deg, #2f3542 0%, #252a34 50%, #1c2027 100%);
+	--grad-surface: linear-gradient(180deg, #f7fcfc 0%, #ffffff 320px);
+	--grad-light: linear-gradient(180deg, #fbfdfd 0%, #f1f6f6 100%);
+	--surface-border: rgba(37, 42, 52, 0.07);
+	--shadow-sm: 0 1px 2px rgba(37, 42, 52, 0.05), 0 4px 12px rgba(37, 42, 52, 0.06);
+	--shadow-md: 0 2px 4px rgba(37, 42, 52, 0.05), 0 10px 28px rgba(37, 42, 52, 0.09);
+	--shadow-lg: 0 8px 22px rgba(37, 42, 52, 0.16), 0 2px 6px rgba(37, 42, 52, 0.08);
+	--radius-surface: 1rem;
 }
 
 @each $name, $values in $theme-colors-custom {
@@ -137,15 +148,24 @@ html {
 body {
 	text-rendering: optimizeLegibility;
 	min-height: 100vh;
-	display: flex;
-	flex-direction: column;
+	min-height: 100dvh;
+	margin: 0;
 	background-color: #ffffff;
+	background-image: var(--grad-surface);
+	background-repeat: no-repeat;
 }
 
-body > div {
-	flex: 1 0 auto;
+/* SvelteKit app wrapper (src/app.html): the flex shell keeps the footer at the
+   bottom of short pages while letting long pages push it naturally. */
+.app-shell {
+	min-height: 100vh;
+	min-height: 100dvh;
 	display: flex;
 	flex-direction: column;
+}
+
+main {
+	flex: 1 0 auto;
 }
 
 h1,
@@ -162,6 +182,11 @@ h4 {
 /* Theme-driven surfaces: components set --theme-color / --theme-contrast inline */
 .bg-theme {
 	background-color: var(--theme-color) !important;
+	background-image: linear-gradient(
+		140deg,
+		var(--theme-color) 0%,
+		var(--theme-color-dark, var(--theme-color)) 100%
+	);
 	color: var(--theme-contrast, #fff);
 }
 
@@ -216,9 +241,17 @@ h4 {
 	flex-shrink: 0;
 }
 
+.bg-light {
+	background-image: linear-gradient(180deg, #fbfdfd 0%, #f3f7f7 100%);
+}
+
 /* Home page */
 #intro {
-	background: linear-gradient(135deg, #92e9ec 0, #7bd2d5 37%, #49a7ac 100%);
+	background-color: var(--bg-primary);
+	background-image:
+		radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 42%),
+		radial-gradient(circle at 85% 85%, rgba(59, 185, 189, 0.55) 0%, rgba(59, 185, 189, 0) 50%),
+		linear-gradient(135deg, #92e9ec 0%, #6fd0d3 45%, #49a7ac 100%);
 	min-height: 80vh;
 	display: flex;
 	align-items: center;
@@ -226,7 +259,6 @@ h4 {
 
 @media (max-width: 575.98px) {
 	#intro {
-		background: var(--bg-primary);
 		padding-top: 4rem;
 	}
 }
@@ -253,17 +285,21 @@ h4 {
 	justify-content: center;
 	gap: 0.35rem;
 	width: 100%;
-	color: #fff;
 	font-weight: 500;
 	line-height: 1.25;
 	text-align: center;
 	text-decoration: none;
-	border-radius: 0.5rem;
+	border-radius: 1rem;
 	padding: 1.5rem 0.75rem;
 	margin: 0.6rem 0;
-	box-shadow:
-		0 8px 17px rgba(0, 0, 0, 0.2),
-		0 6px 20px rgba(0, 0, 0, 0.19);
+	/* Color/contrast come from the .bg-{theme} utility class */
+	background-image: linear-gradient(
+		150deg,
+		rgba(255, 255, 255, 0.3) 0%,
+		rgba(255, 255, 255, 0.06) 45%,
+		rgba(0, 0, 0, 0.1) 100%
+	);
+	box-shadow: var(--shadow-lg);
 	transition:
 		transform 0.25s ease,
 		box-shadow 0.25s ease,
@@ -273,11 +309,11 @@ h4 {
 .tuile:hover,
 .tuile:focus-visible {
 	color: inherit;
-	transform: translateY(-3px) scale(1.02);
-	filter: brightness(0.94);
+	transform: translateY(-4px) scale(1.02);
+	filter: brightness(0.97);
 	box-shadow:
-		0 16px 28px rgba(0, 0, 0, 0.22),
-		0 12px 28px rgba(0, 0, 0, 0.18);
+		0 16px 32px rgba(37, 42, 52, 0.2),
+		0 4px 10px rgba(37, 42, 52, 0.1);
 }
 
 .tuile span {
@@ -293,10 +329,10 @@ h4 {
 	align-items: center;
 	justify-content: center;
 	background-color: #fff;
-	box-shadow:
-		0 8px 17px rgba(0, 0, 0, 0.2),
-		0 6px 20px rgba(0, 0, 0, 0.19);
-	transition: transform 0.2s ease;
+	box-shadow: var(--shadow-lg);
+	transition:
+		transform 0.2s ease,
+		box-shadow 0.2s ease;
 }
 
 #liste-icones a:hover .education-icon {
@@ -374,11 +410,24 @@ h4 {
 /* FAQ accordion built on native details/summary */
 .faq-list details {
 	background: #fff;
-	border-radius: 0.5rem;
+	border: 1px solid var(--surface-border);
+	border-radius: 0.9rem;
 	margin-bottom: 0.6rem;
-	box-shadow:
-		0 0 4px rgba(0, 0, 0, 0.14),
-		0 2px 4px rgba(0, 0, 0, 0.1);
+	box-shadow: var(--shadow-sm);
+	transition:
+		box-shadow 0.2s ease,
+		border-color 0.2s ease;
+}
+
+.faq-list details[open] {
+	border-color: color-mix(in srgb, var(--theme-color, #51cbce) 35%, transparent);
+	box-shadow: var(--shadow-md);
+}
+
+.faq-list details > summary:focus-visible {
+	outline: 2px solid var(--theme-color, #51cbce);
+	outline-offset: -2px;
+	border-radius: 0.9rem;
 }
 
 .faq-list summary {
@@ -469,6 +518,27 @@ h4 {
 }
 
 /* Footer */
+.site-footer {
+	margin-top: auto;
+	background: linear-gradient(135deg, #47433f 0%, #332f2c 100%);
+	border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.site-footer #antefooter {
+	background-color: transparent !important;
+	background-image: linear-gradient(180deg, #fbfdfd 0%, #edf4f4 100%);
+}
+
+.site-footer .bg-marron {
+	background-color: transparent !important;
+	background-image: linear-gradient(135deg, #6b6660 0%, #55504b 100%);
+}
+
+.site-footer .bg-marron-fonce {
+	background-color: transparent !important;
+	background-image: linear-gradient(135deg, #47433f 0%, #332f2c 100%);
+}
+
 .site-footer a {
 	color: #fff;
 	text-decoration: underline;
@@ -493,11 +563,12 @@ h4 {
 	border-radius: 50%;
 	opacity: 0;
 	pointer-events: none;
+	box-shadow: var(--shadow-md);
 	transition: opacity 0.2s ease;
 }
 
 .back-to-top.visible {
-	opacity: 0.9;
+	opacity: 0.95;
 	pointer-events: auto;
 }
 
@@ -516,6 +587,82 @@ h4 {
 	font-weight: 700;
 	line-height: 1;
 	color: #51cbce;
+}
+
+/* Fresh look: subtle section gradients (background-color utilities stay as fallback) */
+#intro-quiz {
+	background-image:
+		radial-gradient(circle at 12% 20%, rgba(81, 203, 206, 0.1) 0%, rgba(81, 203, 206, 0) 45%),
+		linear-gradient(180deg, #fbfdfd 0%, #f1f6f6 100%);
+}
+
+#quiz {
+	background-image:
+		radial-gradient(circle at 85% 0%, rgba(255, 187, 129, 0.14) 0%, rgba(255, 187, 129, 0) 45%),
+		var(--grad-dark);
+}
+
+#index-blog {
+	background-image:
+		radial-gradient(circle at 15% 10%, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 45%),
+		linear-gradient(135deg, #a6bbee 0%, #7c97dd 55%, #5f7dcf 100%);
+}
+
+#intro-liste {
+	background-image: linear-gradient(180deg, #ffffff 0%, #f1f6f6 100%);
+}
+
+#liste {
+	background-image:
+		radial-gradient(circle at 80% 10%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 45%),
+		linear-gradient(145deg, #a291e6 0%, #957ddf 45%, #7d63c9 100%);
+}
+
+#outils {
+	background-image:
+		radial-gradient(circle at 10% 10%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 45%),
+		linear-gradient(160deg, #fff6d6 0%, #ffea81 55%, #ffd681 100%);
+}
+
+#contact {
+	background-image:
+		radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 45%),
+		var(--grad-primary);
+}
+
+/* Headers using Bootstrap's bg-primary get the same soft gradient */
+.bandeau.bg-primary {
+	background-image: var(--grad-primary);
+}
+
+/* Translucent, frosted navbar once it leaves the transparent hero state */
+.navbar.bg-primary {
+	background-color: rgba(66, 191, 194, 0.96) !important;
+	background-image: linear-gradient(
+		135deg,
+		rgba(113, 219, 221, 0.97) 0%,
+		rgba(59, 185, 189, 0.97) 100%
+	);
+	-webkit-backdrop-filter: blur(12px) saturate(140%);
+	backdrop-filter: blur(12px) saturate(140%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	.tuile,
+	.btn {
+		transition: none;
+	}
+
+	.tuile:hover,
+	.tuile:focus-visible,
+	.btn:hover,
+	.btn:focus-visible {
+		transform: none;
+	}
 }
 
 @media print {
