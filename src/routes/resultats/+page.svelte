@@ -6,6 +6,7 @@
 
 	let { data }: PageProps = $props();
 	const theme = $derived(data.theme);
+	const scoreAngle = $derived((data.score / data.total) * 360);
 </script>
 
 <Seo
@@ -24,24 +25,36 @@
 				<Icon name={theme.icon} size={34} />
 			</span>
 			<div>
-				<h1 class="article-stitre mb-1">FIN DU QUIZ</h1>
-				<p class="h4 mb-0 fw-normal">
-					Vous avez terminé ce quiz avec <em class="fw-bold">{data.score}</em> bonnes réponses<br />
-					(sur un total de {data.total} questions)
-				</p>
+				<h1 class="quiz-kicker mb-1">FIN DU QUIZ</h1>
+				<p class="quiz-bandeau-sub">Vous avez terminé ce quiz.</p>
 			</div>
 		</div>
 	</div>
 
 	<div class="row justify-content-center mx-0">
-		<div class="col-12 col-md-8 col-xl-6 mt-4">
-			<div class="card card-body p-4 text-center">
-				<p class="lead">{data.appreciation}</p>
-				<p class="mb-1">Nous espérons que vous avez apprécié ce quiz.</p>
-				<p class="mb-1">N'hésitez pas à découvrir et re-découvrir tous les thèmes.</p>
-				<p>Les questions sont nombreuses afin que vous puissiez participer régulièrement.</p>
+		<div class="col-12 col-md-9 col-lg-8 col-xl-6">
+			<div class="card card-body quiz-card text-center p-4 p-md-5">
+				<div
+					class="score-ring"
+					style="--score: {scoreAngle}deg"
+					role="img"
+					aria-label="{data.score} bonnes réponses sur {data.total}"
+				>
+					<div class="score-ring-inner">
+						<span class="score-value">{data.score}</span>
+						<span class="score-total">/ {data.total}</span>
+					</div>
+				</div>
+				<p class="score-caption">sur un total de {data.total} questions</p>
 
-				<div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
+				<h2 class="h4 appreciation">{data.appreciation}</h2>
+				<p class="text-muted mb-0">
+					Nous espérons que vous avez apprécié ce quiz. N'hésitez pas à découvrir et re-découvrir
+					tous les thèmes : les questions sont nombreuses afin que vous puissiez participer
+					régulièrement.
+				</p>
+
+				<div class="d-flex flex-column flex-sm-row flex-wrap justify-content-center gap-2 mt-4">
 					<a href="/#quiz" class="btn btn-theme btn-lg">
 						<Icon name="help" size={20} class="me-2" />Faire un autre quiz
 					</a>
@@ -50,8 +63,10 @@
 							<Icon name="book" size={20} class="me-2" />Revoir les réponses du thème
 						</a>
 					{/if}
-					<a href="/" class="btn btn-secondary btn-lg">Retour à l'accueil</a>
 				</div>
+				<p class="mt-3 mb-0">
+					<a href="/" class="quiz-home-link">Retour à l'accueil</a>
+				</p>
 			</div>
 		</div>
 	</div>

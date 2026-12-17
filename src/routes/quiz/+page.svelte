@@ -28,14 +28,14 @@
 	path="/quiz"
 />
 
-<section class="container py-5" style="padding-top: 7rem !important;">
-	<header class="text-center mb-4">
-		<h1 class="display-4 text-uppercase text-primary">Choisir un quiz</h1>
-		<p class="lead">
+<section class="container page-offset pb-5">
+	<header class="text-center mb-4 mb-md-5">
+		<h1 class="quiz-chooser-title">Choisir un quiz</h1>
+		<p class="lead quiz-chooser-lead">
 			10 questions, une correction immédiate, des questions différentes à chaque partie.
 		</p>
 	</header>
-	<div class="row justify-content-center" id="bloc-tuiles">
+	<div class="row justify-content-center g-3 g-md-4 quiz-tiles" id="bloc-tuiles">
 		{#each tiles as tile (tile.href)}
 			<div class="col-6 col-lg-4 col-xl-3">
 				<a class="tuile bg-{tile.color}" href={tile.href} title={tile.title}>
@@ -45,7 +45,7 @@
 			</div>
 		{/each}
 	</div>
-	<div class="text-center mt-4">
-		<a class="btn btn-secondary btn-lg" href="/#quiz">Retour à l'accueil</a>
-	</div>
+	<p class="text-center mt-4 mb-0">
+		<a class="quiz-home-link" href="/">Retour à l'accueil</a>
+	</p>
 </section>

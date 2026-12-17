@@ -27,7 +27,7 @@
 	robots="noindex, follow"
 />
 
-<section class="container py-5" style="padding-top: 7rem !important;">
+<section class="container page-offset pb-5">
 	<div class="row justify-content-center text-center">
 		<div class="col-12 col-md-8 col-xl-6">
 			<div class="not-found-code">{page.status}</div>

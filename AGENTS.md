@@ -157,10 +157,14 @@ netlify.toml                Build command + NODE_VERSION only.
 - **PaperKit look** lives in `paperkit.scss` (pill buttons, soft shadows, `.card-over-top`, `.bandeau`,
   form focus, navbar brand in Montserrat). It is a reduced, Bootstrap-5-compatible port of Paper Kit 2 (MIT,
   Creative Tim) — keep the attribution header. Do not reintroduce the 300 KB `paperkit.css`.
-- Theme colors are CSS custom properties generated in `app.scss` from `$theme-colors-custom`
-  (`--alimentation`, `--alimentation-dark`, `--alimentation-contrast`, …). Components consume them through
-  `themeStyle(color)` (`--theme-color`, `--theme-color-dark`, `--theme-contrast`) with the `.bg-theme`,
-  `.text-theme`, `.btn-theme` helpers. Never hard-code a theme hex in a component.
+- Theme colors are CSS custom properties generated in `app.scss` from `$theme-colors-custom` (`--alimentation`,
+  `--alimentation-dark`, `--alimentation-contrast`, …: pastel base/dark for tiles and the `.bg-{name}` /
+  `.text-{name}` utilities) and `$theme-inks` (`--alimentation-ink`, `--alimentation-ink-contrast`: contrast-safe
+  solid variants for the 7 quiz themes). Components consume them through `themeStyle(color)` (`--theme-color`,
+  `--theme-color-dark`, `--theme-contrast`, `--theme-ink`, `--theme-ink-contrast`) with the `.bg-theme`
+  (ink gradient), `.text-theme` (ink on white), `.btn-theme` and checked `.btn-choice` helpers. Never hard-code a
+  theme hex in a component. Contrast ratios are enforced by `src/lib/styles/contrast.test.ts` (WCAG AA 4.5:1
+  text, 3:1 borders/focus): update the test deliberately with any palette change.
 - No jQuery. Bootstrap's ESM bundle is loaded browser-side only (`onMount(() => import('bootstrap'))` in
   `+layout.svelte`) for collapse and other `data-bs-*` components. FAQ accordions use native
   `<details>/<summary>`, selectable answers use Bootstrap `.btn-check` + `.btn-choice`, print views use

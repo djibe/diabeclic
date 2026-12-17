@@ -3,36 +3,42 @@
  * Colors come from the legacy `css/diabeclic.css` custom properties.
  */
 
+/*
+ * Legacy pastel palette: each theme is (base, dark, contrast).
+ * `base`/`dark` keep the original tile identity; `contrast` is the text color used
+ * on the base surface. Light pastels now get dark text (WCAG AA 4.5:1 on every base)
+ * instead of white. Solid, accessible variants live in `$theme-inks` below.
+ */
 $theme-colors-custom: (
 	'alimentation': (
 		#6dd3d6,
 		#3bb9bd,
-		#fff
+		#1f242c
 	),
 	'activite': (
 		#6d9ed6,
 		#3b77bd,
-		#fff
+		#1f242c
 	),
 	'traitements': (
 		#d6a56d,
 		#bd803b,
-		#fff
+		#1f242c
 	),
 	'insuline': (
 		#d66d9e,
 		#bd3b77,
-		#fff
+		#1f242c
 	),
 	'suivi': (
 		#d6716d,
 		#bd3f3b,
-		#fff
+		#1f242c
 	),
 	'random': (
 		#957ddf,
 		#a866c3,
-		#fff
+		#1f242c
 	),
 	'sexualite': (
 		#ffd681,
@@ -117,6 +123,17 @@ $theme-colors-custom: (
 	--shadow-md: 0 2px 4px rgba(37, 42, 52, 0.05), 0 10px 28px rgba(37, 42, 52, 0.09);
 	--shadow-lg: 0 8px 22px rgba(37, 42, 52, 0.16), 0 2px 6px rgba(37, 42, 52, 0.08);
 	--radius-surface: 1rem;
+
+	/* Semantic ink tokens (contrast-checked in contrast.test.ts) */
+	--success-ink: #1c7c54;
+	--danger-ink: #b02a1b;
+	--warning-ink: #8a6100;
+	--muted-strong: #4a4845;
+	--choice-border: #8a8a8a;
+	--focus-ring: #1b8084;
+
+	/* Fixed navbar height: shared offset for pages and bandeaus (replaces 6rem/7rem hacks) */
+	--nav-height: 3.5rem;
 }
 
 @each $name, $values in $theme-colors-custom {
@@ -137,6 +154,55 @@ $theme-colors-custom: (
 
 	.text-#{$name} {
 		color: var(--#{$name}) !important;
+	}
+}
+
+/*
+ * Quiz-theme "ink" colors: (ink, ink-contrast).
+ * `ink` is a solid, saturated variant chosen so that `ink-contrast` text on `ink`
+ * AND `ink` text on white both reach WCAG AA 4.5:1 (contrast is symmetric).
+ * Used by .bg-theme (bandeau gradient), .btn-theme, .text-theme and the score ring.
+ * Kept separate from $theme-colors-custom so the pastel .bg-{name}/.text-{name}
+ * utilities stay untouched. Enforced by contrast.test.ts.
+ */
+$theme-inks: (
+	'alimentation': (
+		#1b8084,
+		#fff
+	),
+	'activite': (
+		#2f6fb0,
+		#fff
+	),
+	'traitements': (
+		#8a5a1a,
+		#fff
+	),
+	'insuline': (
+		#a52a63,
+		#fff
+	),
+	'suivi': (
+		#a5342f,
+		#fff
+	),
+	'random': (
+		#5a46b8,
+		#fff
+	),
+	'sexualite': (
+		#8a6100,
+		#fff
+	)
+);
+
+@each $name, $values in $theme-inks {
+	$ink: nth($values, 1);
+	$ink-contrast: nth($values, 2);
+
+	:root {
+		--#{$name}-ink: #{$ink};
+		--#{$name}-ink-contrast: #{$ink-contrast};
 	}
 }
 
@@ -179,46 +245,58 @@ h4 {
 	font-weight: 400;
 }
 
-/* Theme-driven surfaces: components set --theme-color / --theme-contrast inline */
+/* Theme-driven surfaces: components set --theme-ink / --theme-ink-contrast inline.
+   `--theme-color` (pastel base) stays available for decorative accents (borders). */
 .bg-theme {
-	background-color: var(--theme-color) !important;
+	background-color: var(--theme-ink, var(--theme-color)) !important;
 	background-image: linear-gradient(
 		140deg,
-		var(--theme-color) 0%,
-		var(--theme-color-dark, var(--theme-color)) 100%
+		var(--theme-ink, var(--theme-color)) 0%,
+		color-mix(in srgb, var(--theme-ink, var(--theme-color)) 82%, #000) 100%
 	);
-	color: var(--theme-contrast, #fff);
+	color: var(--theme-ink-contrast, #fff);
 }
 
 .text-theme {
-	color: var(--theme-color) !important;
+	color: var(--theme-ink, var(--theme-color)) !important;
 }
 
 .btn-theme {
-	background-color: var(--theme-color);
-	border-color: var(--theme-color);
-	color: var(--theme-contrast, #fff);
+	background-color: var(--theme-ink, var(--theme-color));
+	border-color: var(--theme-ink, var(--theme-color));
+	color: var(--theme-ink-contrast, #fff);
 }
 
 .btn-theme:hover,
 .btn-theme:focus-visible {
-	background-color: var(--theme-color-dark, var(--theme-color));
-	border-color: var(--theme-color-dark, var(--theme-color));
-	color: var(--theme-contrast, #fff);
-	filter: brightness(0.96);
+	background-color: color-mix(in srgb, var(--theme-ink, var(--theme-color)) 86%, #000);
+	border-color: color-mix(in srgb, var(--theme-ink, var(--theme-color)) 86%, #000);
+	color: var(--theme-ink-contrast, #fff);
+}
+
+.btn-theme:focus-visible,
+.btn-choice:focus-visible,
+.btn-check:focus-visible + .btn-choice {
+	outline: 2px solid var(--theme-ink, var(--focus-ring));
+	outline-offset: 2px;
+	box-shadow: none;
 }
 
 .btn-check:checked + .btn-choice {
-	background-color: var(--theme-color, #51cbce);
-	border-color: var(--theme-color, #51cbce);
-	color: var(--theme-contrast, #fff);
+	background-color: var(--theme-ink, var(--theme-color));
+	border-color: var(--theme-ink, var(--theme-color));
+	color: var(--theme-ink-contrast, #fff);
 }
 
 .btn-choice {
-	--bs-btn-border-color: #cfcfcf;
+	--bs-btn-border-color: var(--choice-border);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 3.25rem;
 	background-color: #fff;
 	color: #2f2e2c;
-	border: 1px solid #cfcfcf;
+	border: 1px solid var(--choice-border);
 	font-weight: 500;
 	box-shadow: none;
 }
@@ -229,10 +307,6 @@ h4 {
 	color: #2f2e2c;
 	transform: none;
 	box-shadow: none;
-}
-
-.btn-check:focus-visible + .btn-choice {
-	box-shadow: 0 0 0 0.2rem rgba(81, 203, 206, 0.35);
 }
 
 .icon {
@@ -283,10 +357,11 @@ h4 {
 	flex-direction: column;
 	align-items: center;
 	justify-content: center;
-	gap: 0.35rem;
+	gap: 0.4rem;
 	width: 100%;
-	font-weight: 500;
-	line-height: 1.25;
+	font-size: 1.05rem;
+	font-weight: 600;
+	line-height: 1.3;
 	text-align: center;
 	text-decoration: none;
 	border-radius: 1rem;
@@ -316,8 +391,14 @@ h4 {
 		0 4px 10px rgba(37, 42, 52, 0.1);
 }
 
+.tuile:focus-visible {
+	outline: 3px solid var(--focus-ring);
+	outline-offset: 3px;
+}
+
 .tuile span {
 	display: block;
+	text-wrap: balance;
 }
 
 #liste-icones .fa-stack,
@@ -363,40 +444,267 @@ h4 {
 	margin-bottom: 0;
 }
 
+/* Larger checkbox matching an fs-5 label */
+.form-check-lg {
+	padding-left: 1.9em;
+}
+
+.form-check-lg .form-check-input {
+	float: left;
+	width: 1.4em;
+	height: 1.4em;
+	margin-top: 0.05em;
+	margin-left: -1.9em;
+}
+
+/* Shared offset for pages without a bandeau (was an inline 7rem !important) */
+.page-offset {
+	padding-top: calc(var(--nav-height) + 3rem);
+}
+
 /* Quiz */
 .quiz-bandeau {
-	padding-top: 6rem;
+	padding-top: calc(var(--nav-height) + 2.5rem);
 	padding-bottom: 3rem;
 }
 
+/* Keep more bottom padding than the card's negative margin so the card only ever
+   overlaps the empty part of the bandeau, never the statement. */
+@media (min-width: 768px) {
+	.quiz-bandeau {
+		padding-bottom: 4.5rem;
+	}
+}
+
 .quiz-bandeau .text-intitule {
-	font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+	max-width: 60ch;
+	margin-bottom: 0;
+	font-size: clamp(1.35rem, 2.4vw, 1.9rem);
 	font-weight: 500;
+	line-height: 1.25;
+	letter-spacing: -0.005em;
+	text-wrap: balance;
 }
 
 .quiz-compteur {
-	font-size: 1.15rem;
-	font-weight: 500;
-	margin-bottom: 0.25rem;
-}
-
-.badge-compteur {
-	background-color: rgba(255, 255, 255, 0.9);
-	color: #2f2e2c;
+	margin-bottom: 0;
 	font-size: 0.95rem;
-	font-weight: 500;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	font-variant-numeric: tabular-nums;
 }
 
-.article-stitre {
-	font-size: clamp(1.5rem, 3vw, 2.25rem);
-	font-weight: 500;
-	margin-bottom: 0.5rem;
+.quiz-progress {
+	width: 100%;
+	max-width: 8.5rem;
+	height: 0.4rem;
+	margin-top: 0.45rem;
+	overflow: hidden;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--theme-ink-contrast, #fff) 28%, transparent);
 }
 
-.correction {
+.quiz-progress-fill {
+	display: block;
+	height: 100%;
+	border-radius: inherit;
+	background: var(--theme-ink-contrast, #fff);
+	transition: width 0.3s ease;
+}
+
+/* Card overlapping the bandeau: gentler pull-up on mobile so it never collides with the text */
+.quiz-card {
+	position: relative;
+	z-index: 2;
+	margin-top: -2rem;
+}
+
+@media (min-width: 768px) {
+	.quiz-card {
+		margin-top: -4rem;
+	}
+}
+
+.quiz-choices {
+	max-width: 28rem;
+	margin: 0 auto;
+	padding: 0;
+	border: 0;
+}
+
+.quiz-choices-legend {
+	float: none;
+	width: 100%;
+	margin-bottom: 1rem;
 	font-size: 1.15rem;
-	line-height: 1.7;
+	font-weight: 500;
+	text-align: center;
+}
+
+/* Correction page verdict banner */
+.quiz-verdict {
+	display: flex;
+	align-items: center;
+	gap: 0.85rem;
+	margin-bottom: 1.5rem;
+	padding: 0.9rem 1.1rem;
+	border-left: 5px solid;
+	border-radius: 0.75rem;
+	text-align: left;
+}
+
+.quiz-verdict-title {
+	margin: 0;
+	font-size: 1.15rem;
+	font-weight: 700;
+}
+
+.quiz-verdict-sub {
+	margin: 0.15rem 0 0;
+	font-size: 0.95rem;
+	color: #2f2e2c;
+}
+
+.quiz-verdict.is-correct {
+	border-color: var(--success-ink);
+	background-color: #eaf5ef;
+	color: var(--success-ink);
+}
+
+.quiz-verdict.is-wrong {
+	border-color: var(--danger-ink);
+	background-color: #fbeeec;
+	color: var(--danger-ink);
+}
+
+.quiz-verdict.is-unsure {
+	border-color: var(--warning-ink);
+	background-color: #fcf4e0;
+	color: var(--warning-ink);
+}
+
+.quiz-section + .quiz-section {
+	margin-top: 1.25rem;
+	padding-top: 1.25rem;
+	border-top: 1px solid var(--surface-border);
+}
+
+.quiz-section-title {
+	margin: 0 0 0.6rem;
+	font-size: 0.85rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: #5a5855;
+}
+
+.quiz-kicker {
+	margin: 0;
+	font-size: 0.95rem;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+.quiz-bandeau-sub {
+	margin: 0;
+	font-size: 1.15rem;
+}
+
+/* Results page score ring (pure CSS, static: no motion) */
+.score-ring {
+	--score: 0deg;
+	display: grid;
+	place-items: center;
+	width: 8.5rem;
+	height: 8.5rem;
+	margin: 0 auto;
+	border-radius: 50%;
+	background: conic-gradient(var(--theme-ink, var(--theme-color)) var(--score), #e7eaee 0);
+}
+
+.score-ring-inner {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.2rem;
+	width: 6.9rem;
+	height: 6.9rem;
+	border-radius: 50%;
+	background: #fff;
+}
+
+.score-value {
+	font-size: 2.4rem;
+	font-weight: 700;
+	line-height: 1;
+	font-variant-numeric: tabular-nums;
+	color: #252a34;
+}
+
+.score-total {
+	font-size: 1rem;
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
+	color: #5a5855;
+}
+
+.score-caption {
+	margin: 0.9rem 0 0;
+	font-size: 0.95rem;
+	font-variant-numeric: tabular-nums;
+	color: var(--muted-strong);
+}
+
+.appreciation {
+	max-width: 55ch;
+	margin: 1.25rem auto 0.75rem;
+	font-weight: 500;
+	text-wrap: balance;
+}
+
+.quiz-home-link {
+	color: var(--muted-strong);
+	font-weight: 500;
+	text-underline-offset: 2px;
+}
+
+.quiz-home-link:hover,
+.quiz-home-link:focus-visible {
+	color: #252a34;
+}
+
+/* Theme chooser (/quiz) */
+.quiz-chooser-title {
+	margin-bottom: 0.75rem;
+	font-size: clamp(1.75rem, 4vw, 2.75rem);
+	font-weight: 600;
+	letter-spacing: 0.01em;
+	text-transform: uppercase;
+	color: #252a34;
+	text-wrap: balance;
+}
+
+.quiz-chooser-lead {
+	max-width: 60ch;
+	margin: 0 auto;
+	color: var(--muted-strong);
+	text-wrap: pretty;
+}
+
+.quiz-tiles .tuile {
+	height: 100%;
+	margin: 0;
+}
+
+/* Correction text */
+.correction {
+	max-width: 65ch;
+	font-size: 1.1rem;
+	line-height: 1.65;
 	white-space: normal;
+	text-wrap: pretty;
 }
 
 .correction a {
@@ -405,6 +713,10 @@ h4 {
 
 .correction p {
 	margin-bottom: 0.9rem;
+}
+
+.correction p:last-child {
+	margin-bottom: 0;
 }
 
 /* FAQ accordion built on native details/summary */
@@ -461,13 +773,20 @@ h4 {
 }
 
 .faq-list .faq-true {
-	color: #1c7c54;
+	color: var(--success-ink);
 	font-weight: 600;
 }
 
 .faq-list .faq-false {
-	color: #b02a1b;
+	color: var(--danger-ink);
 	font-weight: 600;
+}
+
+.liste-sources {
+	margin-bottom: 0;
+	padding-left: 1.25rem;
+	font-size: 0.95rem;
+	color: var(--muted-strong);
 }
 
 .liste-sources li {
@@ -686,7 +1005,8 @@ h4 {
 	}
 
 	.tuile,
-	.btn {
+	.btn,
+	.quiz-progress-fill {
 		transition: none;
 	}
 

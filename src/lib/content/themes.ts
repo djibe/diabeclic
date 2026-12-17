@@ -200,7 +200,17 @@ export function quizStartHref(theme: QuizTheme): string {
 	return theme.profileKind ? `/quiz-profil/${theme.id}` : `/quiz/${theme.id}`;
 }
 
-/** Inline style exposing a theme color (and its contrast color) to `.bg-theme`, `.text-theme`, `.btn-theme`. */
+/**
+ * Inline style exposing a theme's colors to `.bg-theme`, `.text-theme`, `.btn-theme`.
+ * `--theme-color` (pastel base) is kept for decorative accents; `--theme-ink` is the
+ * contrast-safe solid used for bandeaus, buttons and text on white (see `$theme-inks`).
+ */
 export function themeStyle(color: string): string {
-	return `--theme-color: var(--${color}); --theme-color-dark: var(--${color}-dark); --theme-contrast: var(--${color}-contrast, #fff);`;
+	return [
+		`--theme-color: var(--${color})`,
+		`--theme-color-dark: var(--${color}-dark)`,
+		`--theme-contrast: var(--${color}-contrast, #fff)`,
+		`--theme-ink: var(--${color}-ink, var(--${color}))`,
+		`--theme-ink-contrast: var(--${color}-ink-contrast, #fff)`
+	].join('; ');
 }

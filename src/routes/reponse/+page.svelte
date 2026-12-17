@@ -48,6 +48,22 @@
 			? result.question.explanation.replace(/<[^>]+>/g, '').slice(0, 160)
 			: 'Correction de la question du quiz diabète diabeClic'
 	);
+
+	// Verdict presentation: colour + icon + wording (never colour alone).
+	const verdict = $derived.by(() => {
+		if (!result) return null;
+		if (result.correct) {
+			return { className: 'is-correct', icon: 'check-circle' as const, title: 'Bonne réponse !' };
+		}
+		if (result.userChoice === 2) {
+			return {
+				className: 'is-unsure',
+				icon: 'meh' as const,
+				title: `La bonne réponse était : ${trueFalseLabel(result.question.answer)}`
+			};
+		}
+		return { className: 'is-wrong', icon: 'x-circle' as const, title: 'Réponse fausse' };
+	});
 </script>
 
 <Seo
@@ -57,82 +73,78 @@
 	path="/reponse"
 />
 
-<section class="container-fluid main pb-5" style={themeStyle(theme.color)}>
-	{#if result}
+<section class="container-fluid pb-5" style={themeStyle(theme.color)}>
+	{#if result && verdict}
 		<header class="row justify-content-center quiz-bandeau bg-theme mx-0">
 			<div
 				class="col-lg-3 col-xl-2 d-flex flex-column justify-content-center align-items-center text-center"
 			>
-				<p class="badge-compteur badge mb-2">
-					Question <span class="fs-6 fw-bold">{result.questionNumber}</span> / {QUIZ_LENGTH}
+				<p class="quiz-compteur">
+					Question <span class="fw-bold">{result.questionNumber}</span> / {QUIZ_LENGTH}
 				</p>
-				<span class="icon-circle bg-white text-theme d-none d-lg-inline-flex">
+				<div
+					class="quiz-progress"
+					role="progressbar"
+					aria-label="Progression du quiz"
+					aria-valuemin={0}
+					aria-valuemax={QUIZ_LENGTH}
+					aria-valuenow={result.questionNumber}
+					aria-valuetext="Question {result.questionNumber} sur {QUIZ_LENGTH}"
+				>
+					<span
+						class="quiz-progress-fill"
+						style="width: {(result.questionNumber / QUIZ_LENGTH) * 100}%"
+					></span>
+				</div>
+				<span class="icon-circle bg-white text-theme d-none d-lg-inline-flex mt-3">
 					<Icon name={theme.icon} size={34} />
 				</span>
 			</div>
-			<div class="col-lg-9 col-xl-6">
+			<div class="col-lg-9 col-xl-7">
 				<h1 class="text-intitule">{result.question.statement}</h1>
 			</div>
 		</header>
 
 		<div class="row justify-content-center mx-0">
 			<div class="col-md-10 col-lg-9 col-xl-6">
-				<div class="card card-body card-over-top p-4">
-					<p class="lead text-center mb-2">
-						Vous avez répondu « <strong>{answerLabel(result.userChoice)}</strong> »
-					</p>
+				<div class="card card-body quiz-card p-4 p-md-5">
+					<div class="quiz-verdict {verdict.className}">
+						<Icon name={verdict.icon} size={28} />
+						<div>
+							<p class="quiz-verdict-title">{verdict.title}</p>
+							<p class="quiz-verdict-sub">
+								Vous avez répondu « <strong>{answerLabel(result.userChoice)}</strong> »
+							</p>
+						</div>
+					</div>
 
-					{#if result.correct}
-						<p
-							class="lead text-center text-success d-flex align-items-center justify-content-center gap-2"
-						>
-							<Icon name="check-circle" size={28} />
-							<span class="fw-bold">Bonne réponse !</span>
-							<Icon name="smile" size={28} />
-						</p>
-					{:else if result.userChoice === 2}
-						<p
-							class="lead text-center text-warning-emphasis d-flex align-items-center justify-content-center gap-2"
-						>
-							<span>
-								La bonne réponse était : <strong>{trueFalseLabel(result.question.answer)}</strong>
-							</span>
-							<Icon name="meh" size={28} />
-						</p>
-					{:else}
-						<p
-							class="lead text-center text-danger d-flex align-items-center justify-content-center gap-2"
-						>
-							<Icon name="x-circle" size={28} />
-							<span class="fw-bold">Réponse fausse</span>
-							<Icon name="frown" size={28} />
-						</p>
-					{/if}
-
-					<hr />
-					<article class="correction">
-						{@html result.question.explanation}
-					</article>
-					<hr />
+					<section class="quiz-section" aria-labelledby="correction-titre">
+						<h2 class="quiz-section-title" id="correction-titre">Correction</h2>
+						<article class="correction">
+							{@html result.question.explanation}
+						</article>
+					</section>
 
 					{#if result.question.sources.length > 0}
-						<p class="lead mb-1">Sources</p>
-						<ol class="liste-sources">
-							{#each result.question.sources as source (source.id)}
-								<li>
-									{#if /^https?:\/\//i.test(source.url)}
-										<a href={source.url} target="_blank" rel="external nofollow noopener">
+						<section class="quiz-section" aria-labelledby="sources-titre">
+							<h2 class="quiz-section-title" id="sources-titre">Sources</h2>
+							<ol class="liste-sources">
+								{#each result.question.sources as source (source.id)}
+									<li>
+										{#if /^https?:\/\//i.test(source.url)}
+											<a href={source.url} target="_blank" rel="external nofollow noopener">
+												{source.title}
+											</a>
+										{:else}
 											{source.title}
-										</a>
-									{:else}
-										{source.title}
-									{/if}
-								</li>
-							{/each}
-						</ol>
+										{/if}
+									</li>
+								{/each}
+							</ol>
+						</section>
 					{/if}
 
-					<p class="text-center text-muted small mt-3 mb-0">
+					<p class="text-center text-muted small mt-4 mb-0">
 						Dernière modification le <time datetime={result.question.updatedAt}>
 							{formatDate(result.question.updatedAt)}
 						</time>
@@ -147,9 +159,9 @@
 			</div>
 		</div>
 	{:else}
-		<div class="row justify-content-center mx-0" style="padding-top: 7rem !important;">
+		<div class="row justify-content-center mx-0 page-offset">
 			<div class="col-md-8 col-lg-6 text-center">
-				<div class="card card-body p-4">
+				<div class="card card-body p-4 p-md-5">
 					{#if errorMessage}
 						<div class="alert alert-warning d-flex align-items-center gap-2" role="alert">
 							<Icon name="alert-circle" size={22} />

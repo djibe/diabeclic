@@ -16,11 +16,12 @@
 	path={`/quiz-profil/${theme.id}`}
 />
 
-<section class="container pb-5" style="padding-top: 7rem !important; {themeStyle(theme.color)}">
+<section class="container page-offset pb-5" style={themeStyle(theme.color)}>
 	<header class="text-center mb-4">
-		<span class="icon-circle bg-theme mb-2"><Icon name={theme.icon} size={32} /></span>
+		<span class="icon-circle bg-white text-theme mb-3"><Icon name={theme.icon} size={32} /></span>
 		<h1 class="article-titre">Complétez votre profil</h1>
-		<p class="lead mb-0">Quiz : {theme.title}</p>
+		<p class="lead mb-1">Quiz : {theme.title}</p>
+		<p class="text-muted mb-0">10 questions, correction immédiate et sources.</p>
 	</header>
 
 	<div class="row justify-content-center">
@@ -34,9 +35,9 @@
 					{#if theme.profileKind === 'obesite'}
 						<fieldset>
 							<legend class="h5">Vos mesures</legend>
-							<p class="text-muted small">
+							<p class="form-text mt-0 mb-3" id="profil-aide">
 								Ces informations servent uniquement à adapter les questions de ce quiz. Elles ne
-								sont ni 'enregistrées ni transmises.
+								sont ni enregistrées ni transmises.
 							</p>
 							<div class="row g-3">
 								<div class="col-sm-6">
@@ -50,6 +51,7 @@
 										max="300"
 										step="0.1"
 										value={form?.values?.poids || '80'}
+										aria-describedby="profil-aide"
 										required
 									/>
 								</div>
@@ -64,11 +66,12 @@
 										max="230"
 										step="1"
 										value={form?.values?.taille || '170'}
+										aria-describedby="profil-aide"
 										required
 									/>
 								</div>
 							</div>
-							<p class="text-muted small mt-3 mb-0">
+							<p class="form-text mt-3 mb-0">
 								Selon votre indice de masse corporelle, des questions sur le diabète et la chirurgie
 								de l'obésité pourront vous être proposées.
 							</p>
@@ -76,19 +79,20 @@
 					{:else if theme.profileKind === 'rapide'}
 						<fieldset>
 							<legend class="h5">Votre traitement</legend>
-							<div class="form-check fs-5">
+							<div class="form-check form-check-lg fs-5">
 								<input
 									class="form-check-input"
 									type="checkbox"
 									name="profil"
 									value="rapide"
 									id="profil-rapide"
+									aria-describedby="profil-aide"
 								/>
 								<label class="form-check-label fw-bold" for="profil-rapide">
 									J'ai de l'insuline rapide
 								</label>
 							</div>
-							<p class="text-muted small mt-3 mb-0">
+							<p class="form-text mt-3 mb-0" id="profil-aide">
 								Laissez la case décochée si vous n'avez pas d'insuline rapide (insuline lente seule
 								ou autres traitements).
 							</p>
@@ -96,19 +100,20 @@
 					{:else if theme.profileKind === 'neuropathie'}
 						<fieldset>
 							<legend class="h5">Votre santé</legend>
-							<div class="form-check fs-5">
+							<div class="form-check form-check-lg fs-5">
 								<input
 									class="form-check-input"
 									type="checkbox"
 									name="profil"
 									value="neuropathie"
 									id="profil-neuropathie"
+									aria-describedby="profil-aide"
 								/>
 								<label class="form-check-label fw-bold" for="profil-neuropathie">
 									J'ai une neuropathie diabétique
 								</label>
 							</div>
-							<p class="text-muted small mt-3 mb-0">
+							<p class="form-text mt-3 mb-0" id="profil-aide">
 								Laissez la case décochée si vous n'avez pas de neuropathie connue.
 							</p>
 						</fieldset>
